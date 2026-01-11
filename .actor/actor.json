@@ -1,0 +1,17 @@
+{
+    "actorSpecification": 1,
+    "name": "reddit-to-seo-blog-converter",
+    "title": "Reddit Thread to SEO Blog Post Converter",
+    "description": "Transform Reddit threads into SEO-optimized blog posts, FAQ sections, and content outlines using AI. Scrapes discussions, identifies top insights, and generates polished content.",
+    "version": "0.0",
+    "meta": {
+        "templateId": "ai-generated-actor",
+        "generatedBy": "gemini-2.5-pro"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

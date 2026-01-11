@@ -1,0 +1,134 @@
+{
+    "title": "Reddit Thread to SEO Blog Post Converter Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "redditUrl": {
+            "title": "Reddit Thread URL",
+            "type": "string",
+            "description": "URL of the Reddit thread to convert. Can be a post URL from any subreddit.",
+            "editor": "textfield",
+            "prefill": "https://www.reddit.com/r/webdev/comments/example/your_thread_here/"
+        },
+        "outputFormat": {
+            "title": "Output Format",
+            "type": "string",
+            "description": "Choose the type of content to generate from the Reddit thread.",
+            "editor": "select",
+            "enum": [
+                "blog_post",
+                "faq_section",
+                "content_outline",
+                "listicle",
+                "all"
+            ],
+            "enumTitles": [
+                "SEO Blog Post",
+                "FAQ Section",
+                "Content Outline",
+                "Listicle Article",
+                "All Formats"
+            ],
+            "default": "blog_post"
+        },
+        "llmProvider": {
+            "title": "LLM Provider",
+            "type": "string",
+            "description": "Select the AI provider for content generation.",
+            "editor": "select",
+            "enum": [
+                "openai",
+                "anthropic",
+                "gemini"
+            ],
+            "enumTitles": [
+                "OpenAI (GPT-4)",
+                "Anthropic (Claude)",
+                "Google Gemini"
+            ],
+            "default": "openai"
+        },
+        "openaiApiKey": {
+            "title": "OpenAI API Key",
+            "type": "string",
+            "description": "Your OpenAI API key (required if using OpenAI provider).",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "anthropicApiKey": {
+            "title": "Anthropic API Key",
+            "type": "string",
+            "description": "Your Anthropic API key (required if using Anthropic provider).",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "geminiApiKey": {
+            "title": "Google Gemini API Key",
+            "type": "string",
+            "description": "Your Google Gemini API key (required if using Gemini provider). Get it from Google AI Studio.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "targetKeywords": {
+            "title": "Target SEO Keywords",
+            "type": "array",
+            "description": "Optional keywords to optimize the content for. The AI will naturally incorporate these.",
+            "editor": "stringList",
+            "prefill": []
+        },
+        "blogTone": {
+            "title": "Content Tone",
+            "type": "string",
+            "description": "The writing tone for the generated content.",
+            "editor": "select",
+            "enum": [
+                "professional",
+                "casual",
+                "authoritative",
+                "friendly",
+                "technical"
+            ],
+            "enumTitles": [
+                "Professional",
+                "Casual & Conversational",
+                "Authoritative Expert",
+                "Friendly & Approachable",
+                "Technical & Detailed"
+            ],
+            "default": "professional"
+        },
+        "targetWordCount": {
+            "title": "Target Word Count",
+            "type": "integer",
+            "description": "Approximate word count for the generated blog post (500-3000 words).",
+            "minimum": 500,
+            "maximum": 3000,
+            "default": 1200
+        },
+        "includeSourceAttribution": {
+            "title": "Include Source Attribution",
+            "type": "boolean",
+            "description": "Whether to include a reference to the original Reddit discussion at the end.",
+            "default": true
+        },
+        "maxCommentsToAnalyze": {
+            "title": "Max Comments to Analyze",
+            "type": "integer",
+            "description": "Maximum number of top comments to analyze (sorted by upvotes).",
+            "minimum": 10,
+            "maximum": 200,
+            "default": 50
+        },
+        "minUpvoteThreshold": {
+            "title": "Minimum Upvote Threshold",
+            "type": "integer",
+            "description": "Only consider comments with at least this many upvotes.",
+            "minimum": 0,
+            "maximum": 100,
+            "default": 5
+        }
+    },
+    "required": [
+        "redditUrl"
+    ]
+}

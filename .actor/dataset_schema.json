@@ -1,0 +1,163 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "sourceUrl": {
+                "type": "string"
+            },
+            "subreddit": {
+                "type": "string"
+            },
+            "postTitle": {
+                "type": "string"
+            },
+            "outputFormat": {
+                "type": "string"
+            },
+            "generatedTitle": {
+                "type": "string"
+            },
+            "wordCount": {
+                "type": "integer"
+            },
+            "commentsAnalyzed": {
+                "type": "integer"
+            },
+            "topInsights": {
+                "type": "array"
+            },
+            "seoKeywords": {
+                "type": "array"
+            },
+            "generatedContent": {
+                "type": "string"
+            },
+            "contentType": {
+                "type": "string"
+            },
+            "llmProvider": {
+                "type": "string"
+            },
+            "processingTime": {
+                "type": "number"
+            },
+            "timestamp": {
+                "type": "string"
+            }
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Generated Content Overview",
+            "transformation": {
+                "fields": [
+                    "generatedTitle",
+                    "contentType",
+                    "wordCount",
+                    "commentsAnalyzed",
+                    "subreddit",
+                    "llmProvider",
+                    "processingTime"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "generatedTitle": {
+                        "label": "Generated Title",
+                        "format": "text"
+                    },
+                    "contentType": {
+                        "label": "Content Type",
+                        "format": "text"
+                    },
+                    "wordCount": {
+                        "label": "Word Count",
+                        "format": "number"
+                    },
+                    "commentsAnalyzed": {
+                        "label": "Comments Used",
+                        "format": "number"
+                    },
+                    "subreddit": {
+                        "label": "Subreddit",
+                        "format": "text"
+                    },
+                    "llmProvider": {
+                        "label": "AI Provider",
+                        "format": "text"
+                    },
+                    "processingTime": {
+                        "label": "Processing (s)",
+                        "format": "number"
+                    }
+                }
+            }
+        },
+        "content": {
+            "title": "Full Generated Content",
+            "transformation": {
+                "fields": [
+                    "generatedTitle",
+                    "generatedContent",
+                    "sourceUrl",
+                    "timestamp"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "generatedTitle": {
+                        "label": "Title",
+                        "format": "text"
+                    },
+                    "generatedContent": {
+                        "label": "Content",
+                        "format": "text"
+                    },
+                    "sourceUrl": {
+                        "label": "Source",
+                        "format": "link"
+                    },
+                    "timestamp": {
+                        "label": "Generated At",
+                        "format": "date"
+                    }
+                }
+            }
+        },
+        "insights": {
+            "title": "Extracted Insights",
+            "transformation": {
+                "fields": [
+                    "postTitle",
+                    "topInsights",
+                    "seoKeywords",
+                    "commentsAnalyzed"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "postTitle": {
+                        "label": "Original Post",
+                        "format": "text"
+                    },
+                    "topInsights": {
+                        "label": "Key Insights",
+                        "format": "array"
+                    },
+                    "seoKeywords": {
+                        "label": "SEO Keywords",
+                        "format": "array"
+                    },
+                    "commentsAnalyzed": {
+                        "label": "Comments",
+                        "format": "number"
+                    }
+                }
+            }
+        }
+    }
+}

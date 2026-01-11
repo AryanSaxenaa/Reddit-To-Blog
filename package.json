@@ -1,0 +1,33 @@
+{
+    "name": "reddit-to-seo-blog-converter",
+    "version": "0.0.1",
+    "type": "module",
+    "description": "Transform Reddit threads into SEO-optimized blog posts, FAQ sections, and content outlines using AI",
+    "engines": {
+        "node": ">=20.0.0"
+    },
+    "dependencies": {
+        "@anthropic-ai/sdk": "^0.10.0",
+        "@google/generative-ai": "^0.21.0",
+        "apify": "^3.4.2",
+        "crawlee": "^3.13.8",
+        "got-scraping": "^4.0.0",
+        "openai": "^4.20.0"
+    },
+    "devDependencies": {
+        "@apify/eslint-config": "^1.0.0",
+        "eslint": "^9.29.0",
+        "eslint-config-prettier": "^10.1.5",
+        "prettier": "^3.5.3"
+    },
+    "scripts": {
+        "start": "node src/main.js",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "lint": "eslint",
+        "lint:fix": "eslint --fix",
+        "test": "echo 'Error: oops, the Actor has no tests yet, sad!' && exit 1"
+    },
+    "author": "AI Content Repurposer",
+    "license": "ISC"
+}

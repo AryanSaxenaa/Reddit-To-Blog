@@ -1,0 +1,31 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Reddit Thread to SEO Blog Post Converter Output",
+    "properties": {
+        "blogPost": {
+            "type": "string",
+            "title": "Generated Blog Post",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/blog_post"
+        },
+        "overview": {
+            "type": "string",
+            "title": "Content Overview",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "faqSection": {
+            "type": "string",
+            "title": "FAQ Section",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/faq_section"
+        },
+        "contentOutline": {
+            "type": "string",
+            "title": "Content Outline",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/content_outline"
+        },
+        "scrapedData": {
+            "type": "string",
+            "title": "Scraped Reddit Data",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/scraped_reddit_data"
+        }
+    }
+}
